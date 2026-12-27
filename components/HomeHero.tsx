@@ -21,15 +21,17 @@ export default function HomeHero() {
             <span className="eyebrow-dot" aria-hidden="true" />
             Sustainability advisory
           </p>
-          <h1 id="hero-title">
-            Sustainability decisions
+          <h1
+            id="hero-title"
+            aria-label="Sustainability decisions built on credible strategy, reporting and data."
+          >
+            <span className="hero-title-lead" aria-hidden="true">
+              Sustainability decisions
+            </span>
             <span className="hero-highlight" aria-hidden="true">
               <span>built on credible strategy, reporting and data.</span>
               <span>built into business.</span>
               <span>built for a better future.</span>
-            </span>
-            <span className="sr-only">
-              built on credible strategy, reporting and data.
             </span>
           </h1>
           <p className="hero-description">
