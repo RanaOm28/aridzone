@@ -111,15 +111,7 @@ export default function FreeReviewForm() {
       </label>
 
       <p className="review-privacy">
-        We will use your details to respond to your request. Read our{" "}
-        <a
-          href="https://aridzonessustainability.com/privacy"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Privacy Notice
-        </a>{" "}
-        for more information.
+        We will use your details to respond to your request.
       </p>
 
       <div className="contact-submit-row review-submit-row">
