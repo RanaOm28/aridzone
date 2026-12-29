@@ -58,6 +58,7 @@ export default function ExperienceAssignments() {
               <details
                 className="experience-card"
                 id={`assignment-${number}`}
+                open
                 key={number}
               >
                 <summary className="experience-card-summary">

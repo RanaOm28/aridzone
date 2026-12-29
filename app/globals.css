@@ -261,7 +261,7 @@ summary:focus-visible {
 }
 
 .header-cta {
-  min-height: 42px;
+  min-height: 39px;
   padding-inline: 16px;
   white-space: nowrap;
 }
@@ -279,8 +279,8 @@ summary:focus-visible {
 }
 
 .mobile-menu summary {
-  width: 44px;
-  height: 44px;
+  width: 41px;
+  height: 41px;
   display: grid;
   place-items: center;
   list-style: none;
@@ -389,7 +389,9 @@ summary:focus-visible {
 
 .hero {
   position: relative;
-  min-height: max(580px, min(760px, calc(100svh - 96px)));
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -607,10 +609,6 @@ summary:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .hero {
-    min-height: max(660px, min(820px, calc(100svh - 96px)));
-  }
-
   .hero-content {
     flex-direction: column;
     align-items: flex-start;
@@ -676,13 +674,9 @@ summary:focus-visible {
   }
 
   .header-cta {
-    min-height: 40px;
+    min-height: 37px;
     padding-inline: 11px;
     font-size: 11px;
-  }
-
-  .hero {
-    min-height: max(680px, calc(100svh - 80px));
   }
 
   .hero-video {
@@ -2120,16 +2114,16 @@ summary:focus-visible {
 
 .team-leader-photo {
   position: relative;
-  min-height: 430px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
-  background: var(--dark-blue);
+  background: #edf1f3;
 }
 
 .team-leader-image {
   z-index: -2;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 25%;
   transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -2346,16 +2340,16 @@ summary:focus-visible {
 
 .team-card-photo {
   position: relative;
-  aspect-ratio: 1.38 / 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
-  background: #e8edf2;
+  background: #edf1f3;
 }
 
 .team-card-image {
   z-index: -2;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 25%;
   transition: transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -4204,7 +4198,8 @@ summary:focus-visible {
   }
 
   .team-leader-photo {
-    min-height: 360px;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
   }
 
   .team-leader-content {
@@ -4234,7 +4229,7 @@ summary:focus-visible {
   }
 
   .team-card-photo {
-    aspect-ratio: 1.4 / 1;
+    aspect-ratio: 4 / 5;
   }
 
   .insights-section {

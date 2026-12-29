@@ -113,7 +113,7 @@ const contactHref = "/contact";
 export default function Navbar() {
   return (
     <header className="site-header">
-      <div className="header-inner h-24 max-sm:h-20">
+      <div className="header-inner h-23.25 max-sm:h-19.25">
         <a className="brand" href="#home" aria-label="Aridzone home">
           <Image
             src="/Aridzone-logo.png"
@@ -122,7 +122,7 @@ export default function Navbar() {
             height={200}
             priority
             className="brand-logo"
-            style={{ width: "clamp(84px, 8vw, 100px)", height: "clamp(84px, 8vw, 100px)" }}
+            style={{ width: "clamp(81px, calc(8vw - 3px), 97px)", height: "clamp(81px, calc(8vw - 3px), 97px)" }}
           />
         </a>
 
