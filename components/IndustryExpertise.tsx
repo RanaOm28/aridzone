@@ -18,8 +18,7 @@ export default function IndustryExpertise() {
               Our industry expertise
             </p>
             <h2 id="industry-title">
-              Different industries.
-              <span> One sustainable future.</span>
+              Sustainability Solutions Across Industries
             </h2>
           </div>
           <p className="industry-intro">

@@ -44,7 +44,7 @@ export default function TrustedOrganizations() {
             Partnerships built on trust
             <i aria-hidden="true" />
           </p>
-          <h2 id="trusted-title">Trusted by Leading Organisations</h2>
+          <h2 id="trusted-title">Building Partnerships With Leading Organisations</h2>
           <p>
             Supporting organisations across sectors with credible,
             decision-ready sustainability expertise.

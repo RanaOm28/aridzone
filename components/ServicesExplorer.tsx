@@ -3,7 +3,74 @@
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useState } from "react";
-import { serviceFamilies } from "./services-data";
+import { serviceFamilies, type ServiceFamily } from "./services-data";
+
+function ServiceDetail({
+  service,
+  inline = false,
+}: {
+  service: ServiceFamily;
+  inline?: boolean;
+}) {
+  const Icon = service.icon;
+
+  return (
+    <article
+      className={`service-detail ${inline ? "service-detail-inline" : "service-detail-desktop"}`}
+      id={inline ? `service-detail-${service.id}` : undefined}
+      aria-live="polite"
+    >
+      <div className="service-visual" key={service.id}>
+        <Image
+          src={service.image}
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, 65vw"
+          className="service-visual-image"
+          priority={service.id === serviceFamilies[0].id}
+        />
+        <div className="service-visual-shade" />
+        <div className="service-visual-content">
+          <p className="service-visual-kicker">
+            <Icon size={16} aria-hidden="true" />
+            Service family {service.number}
+          </p>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </div>
+        <span className="service-visual-count" aria-hidden="true">
+          {String(service.capabilities.length).padStart(2, "0")}
+        </span>
+        <span className="service-visual-corner" aria-hidden="true">
+          <ArrowUpRight size={19} />
+        </span>
+      </div>
+
+      <div className="service-capabilities">
+        <div className="service-capabilities-heading">
+          <div>
+            <p>What we provide</p>
+            <h4>Capabilities</h4>
+          </div>
+          <span>
+            {String(service.capabilities.length).padStart(2, "0")} services
+          </span>
+        </div>
+        <ul>
+          {service.capabilities.map((capability, index) => (
+            <li key={capability}>
+              <span className="capability-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>{capability}</span>
+              <Check size={14} aria-hidden="true" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
 
 export default function ServicesExplorer() {
   const [activeId, setActiveId] = useState(serviceFamilies[0].id);
@@ -23,8 +90,6 @@ export default function ServicesExplorer() {
   const activeService =
     serviceFamilies.find((service) => service.id === activeId) ??
     serviceFamilies[0];
-  const Icon = activeService.icon;
-
   return (
     <section className="services-section" id="services" aria-labelledby="services-title">
       <div className="services-container">
@@ -48,8 +113,7 @@ export default function ServicesExplorer() {
               </strong>
             </p>
             <h2 id="services-title">
-              Practical expertise.
-              <span> Sustainability that moves business forward.</span>
+              Sustainability Expertise That Delivers Business Value
             </h2>
           </div>
           <p className="services-intro">
@@ -60,33 +124,45 @@ export default function ServicesExplorer() {
 
         <div className="services-explorer">
           <div className="service-selector" role="group" aria-label="Choose a service">
-            {serviceFamilies.map(({ id, number, title, capabilities, icon: ServiceIcon }) => (
-              <button
-                className={`service-option${activeId === id ? " is-active" : ""}`}
-                id={`service-${id}`}
-                key={id}
-                type="button"
-                aria-pressed={activeId === id}
-                onMouseEnter={() => setActiveId(id)}
-                onFocus={() => setActiveId(id)}
-                onClick={() => {
-                  setActiveId(id);
-                  window.history.replaceState(null, "", `#service-${id}`);
-                }}
-              >
-                <span className="service-option-number">{number}</span>
-                <span className="service-option-title">{title}</span>
-                <ServiceIcon
-                  className="service-option-icon"
-                  size={18}
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                />
-                <span className="service-option-count">
-                  {String(capabilities.length).padStart(2, "0")}
-                </span>
-              </button>
-            ))}
+            {serviceFamilies.map((service) => {
+              const { id, number, title, capabilities, icon: ServiceIcon } = service;
+
+              return (
+                <div className="service-option-group" key={id}>
+                  <button
+                    className={`service-option${activeId === id ? " is-active" : ""}`}
+                    id={`service-${id}`}
+                    type="button"
+                    aria-pressed={activeId === id}
+                    aria-expanded={activeId === id}
+                    onMouseEnter={() => setActiveId(id)}
+                    onFocus={() => setActiveId(id)}
+                    onClick={() => {
+                      setActiveId(id);
+                      window.history.replaceState(null, "", `#service-${id}`);
+                    }}
+                  >
+                    <span className="service-option-number">{number}</span>
+                    <span className="service-option-title">{title}</span>
+                    <ServiceIcon
+                      className="service-option-icon"
+                      size={18}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                    <span className="service-option-count">
+                      {String(capabilities.length).padStart(2, "0")}
+                    </span>
+                  </button>
+                  {activeId === id && (
+                    <ServiceDetail
+                      service={service}
+                      inline
+                    />
+                  )}
+                </div>
+              );
+            })}
             <div className="service-selector-foot">
               <span>Designed around your priorities</span>
               <Image
@@ -99,63 +175,13 @@ export default function ServicesExplorer() {
             </div>
           </div>
 
-          <article className="service-detail" aria-live="polite">
-            <div className="service-visual" key={activeService.id}>
-              <Image
-                src={activeService.image}
-                alt=""
-                fill
-                sizes="(max-width: 760px) 100vw, 65vw"
-                className="service-visual-image"
-                priority={activeService.id === serviceFamilies[0].id}
-              />
-              <div className="service-visual-shade" />
-              <div className="service-visual-content">
-                <p className="service-visual-kicker">
-                  <Icon size={16} aria-hidden="true" />
-                  Service family {activeService.number}
-                </p>
-                <h3>{activeService.title}</h3>
-                <p>{activeService.description}</p>
-              </div>
-              <span className="service-visual-count" aria-hidden="true">
-                {String(activeService.capabilities.length).padStart(2, "0")}
-              </span>
-              <span className="service-visual-corner" aria-hidden="true">
-                <ArrowUpRight size={19} />
-              </span>
-            </div>
-
-            <div className="service-capabilities">
-              <div className="service-capabilities-heading">
-                <div>
-                  <p>What we provide</p>
-                  <h4>Capabilities</h4>
-                </div>
-                <span>
-                  {String(activeService.capabilities.length).padStart(2, "0")}{" "}
-                  services
-                </span>
-              </div>
-              <ul>
-                {activeService.capabilities.map((capability, index) => (
-                  <li key={capability}>
-                    <span className="capability-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>{capability}</span>
-                    <Check size={14} aria-hidden="true" />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
+          <ServiceDetail service={activeService} />
         </div>
 
         <div className="services-cta">
           <div className="services-cta-copy">
             <span>Expert support, shaped around your priorities</span>
-            <h3>Looking for the Right Sustainability Solution?</h3>
+            <h3>Let&apos;s Build Your Sustainability Roadmap</h3>
             <p>
               Tell us what your organisation needs and let&apos;s find a
               practical way forward.

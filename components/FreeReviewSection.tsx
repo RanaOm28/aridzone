@@ -19,7 +19,7 @@ export default function FreeReviewSection() {
             <ShieldCheck size={16} aria-hidden="true" />
             Free, confidential ESG report review
           </p>
-          <h2 id="free-review-title">Make Your ESG Report Work Harder.</h2>
+          <h2 id="free-review-title">Make Your Sustainability Reporting More Effective</h2>
           <p className="free-review-description">
             Get expert feedback, identify opportunities for improvement and
             make your next reporting cycle more effective.

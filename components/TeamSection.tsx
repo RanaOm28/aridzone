@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ceoProfile,
   teamCategoryOptions,
@@ -14,6 +14,30 @@ type TeamFilter = TeamCategory | "All";
 
 export default function TeamSection() {
   const [selectedCategory, setSelectedCategory] = useState<TeamFilter>("All");
+  const [canScrollPrevious, setCanScrollPrevious] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+  const teamGridRef = useRef<HTMLDivElement>(null);
+
+  const updateCarouselControls = useCallback(() => {
+    const grid = teamGridRef.current;
+    if (!grid) return;
+
+    setCanScrollPrevious(grid.scrollLeft > 2);
+    setCanScrollNext(grid.scrollLeft + grid.clientWidth < grid.scrollWidth - 2);
+  }, []);
+
+  const scrollTeamCards = (direction: -1 | 1) => {
+    const grid = teamGridRef.current;
+    const firstCard = grid?.querySelector<HTMLElement>(".team-card");
+    if (!grid || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(grid).columnGap) || 0;
+    grid.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior: "smooth",
+    });
+  };
+
   useEffect(() => {
     const selectCategoryFromHash = () => {
       const selectedOption = teamCategoryOptions.find(
@@ -27,6 +51,15 @@ export default function TeamSection() {
     window.addEventListener("hashchange", selectCategoryFromHash);
     return () => window.removeEventListener("hashchange", selectCategoryFromHash);
   }, []);
+
+  useEffect(() => {
+    const grid = teamGridRef.current;
+    if (!grid) return;
+
+    grid.scrollTo({ left: 0 });
+    updateCarouselControls();
+    requestAnimationFrame(updateCarouselControls);
+  }, [selectedCategory, updateCarouselControls]);
 
   const LeaderIcon = ceoProfile.icon;
   const visibleMembers =
@@ -45,8 +78,7 @@ export default function TeamSection() {
               The people behind the work
             </p>
             <h2 id="team-title">
-              Expertise with purpose.
-              <span> People who make it happen.</span>
+              Meet the Experts Behind Aridzone
             </h2>
           </div>
           <p>
@@ -90,7 +122,6 @@ export default function TeamSection() {
               rel="noreferrer"
               aria-label={`View ${ceoProfile.name}'s LinkedIn profile`}
             >
-              <ArrowUpRight size={16} aria-hidden="true" />
               Connect on LinkedIn
               <ArrowUpRight size={14} aria-hidden="true" />
             </a>
@@ -103,7 +134,27 @@ export default function TeamSection() {
               <span>Specialists across every engagement</span>
               <h3>The team behind the work</h3>
             </div>
-            <p>{teamMembers.length} people · 4 areas of expertise</p>
+            <div className="team-carousel-tools">
+              <p>{teamMembers.length} people · 4 areas of expertise</p>
+              <div className="team-carousel-controls" aria-label="Team carousel controls">
+                <button
+                  type="button"
+                  aria-label="Show previous team members"
+                  disabled={!canScrollPrevious}
+                  onClick={() => scrollTeamCards(-1)}
+                >
+                  <ArrowLeft size={17} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show more team members"
+                  disabled={!canScrollNext}
+                  onClick={() => scrollTeamCards(1)}
+                >
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
 
           <div className="team-filters" aria-label="Filter team by expertise">
@@ -141,7 +192,14 @@ export default function TeamSection() {
             })}
           </div>
 
-          <div className="team-grid" aria-live="polite">
+          <div
+            className="team-grid"
+            aria-live="polite"
+            aria-label="Team members carousel"
+            onScroll={updateCarouselControls}
+            ref={teamGridRef}
+            tabIndex={0}
+          >
             {visibleMembers.map((member, index) => {
               const MemberIcon = member.icon;
 

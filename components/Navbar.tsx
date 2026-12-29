@@ -190,7 +190,12 @@ export default function Navbar() {
                   <details className="mobile-nav-group" key={item.label}>
                     <summary>
                       {item.label}
-                      <ChevronDown size={15} aria-hidden="true" />
+                      <ChevronDown
+                        className="mobile-nav-chevron"
+                        size={18}
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
                     </summary>
                     <div>
                       <p className="mobile-nav-intro">{item.menuDescription}</p>

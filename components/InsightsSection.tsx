@@ -43,7 +43,7 @@ export default function InsightsSection() {
               <i aria-hidden="true" />
               Analysis for the decisions ahead
             </p>
-            <h2 id="insights-title">The Knowledge Behind Better Decisions.</h2>
+            <h2 id="insights-title">Insights That Shape Better Decisions</h2>
           </div>
           <p>
             Clear perspectives on sustainability standards, strategy and

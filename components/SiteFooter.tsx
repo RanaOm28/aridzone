@@ -23,7 +23,7 @@ export default function SiteFooter() {
         <div className="footer-cta">
           <div className="footer-cta-copy">
             <span>Let&apos;s make the next step count</span>
-            <h2>Let&apos;s discuss what sustainability can do for your business.</h2>
+            <h2>Let&apos;s Build a More Sustainable Future Together</h2>
             <p>
               Clear advice, credible data and practical action—shaped around
               your organisation.

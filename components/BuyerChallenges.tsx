@@ -17,8 +17,7 @@ export default function BuyerChallenges() {
               Buyer challenges
             </p>
             <h2 id="challenge-title">
-              Organisations are being asked to answer harder sustainability
-              questions.
+              Navigating Today&apos;s Most Important ESG Challenges
             </h2>
           </div>
           <div className="challenge-panel-side">

@@ -1,10 +1,53 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { experienceAssignments } from "./experience-data";
 
 const contactHref = "/contact";
 
 export default function ExperienceAssignments() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeAssignment, setActiveAssignment] = useState(0);
+  const [carouselProgress, setCarouselProgress] = useState(0);
+
+  const updateCarouselPosition = useCallback(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+
+    const firstCard = carousel.querySelector<HTMLElement>(".experience-card");
+    if (firstCard) {
+      const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+      const step = firstCard.getBoundingClientRect().width + gap;
+      setActiveAssignment(Math.min(
+        experienceAssignments.length - 1,
+        Math.round(carousel.scrollLeft / step),
+      ));
+    }
+
+    const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+    setCarouselProgress(maxScroll > 0 ? (carousel.scrollLeft / maxScroll) * 100 : 0);
+  }, []);
+
+  const scrollAssignments = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    const firstCard = carousel?.querySelector<HTMLElement>(".experience-card");
+    if (!carousel || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+    carousel.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior: "smooth",
+    });
+  };
+
+  useEffect(() => {
+    updateCarouselPosition();
+    window.addEventListener("resize", updateCarouselPosition);
+    return () => window.removeEventListener("resize", updateCarouselPosition);
+  }, [updateCarouselPosition]);
+
   return (
     <section
       className="experience-section"
@@ -20,8 +63,7 @@ export default function ExperienceAssignments() {
               Anonymised assignments
             </p>
             <h2 id="experience-title">
-              Real challenges.
-              <span> Meaningful contributions.</span>
+              Our Experience. Your Confidence.
             </h2>
           </div>
           <p className="experience-intro">
@@ -43,7 +85,50 @@ export default function ExperienceAssignments() {
           </span>
         </div>
 
-        <div className="experience-grid">
+        <div className="experience-carousel-toolbar">
+          <span className="experience-carousel-count" aria-live="polite">
+            {String(activeAssignment + 1).padStart(2, "0")}
+            <span> / {String(experienceAssignments.length).padStart(2, "0")}</span>
+          </span>
+          <div
+            className="experience-carousel-progress"
+            role="progressbar"
+            aria-label="Assignment carousel position"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(carouselProgress)}
+          >
+            <span style={{ width: `${carouselProgress}%` }} />
+          </div>
+          <div className="experience-carousel-controls">
+            <button
+              type="button"
+              aria-label="Show previous assignments"
+              disabled={activeAssignment === 0}
+              onClick={() => scrollAssignments(-1)}
+            >
+              <ArrowLeft size={17} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Show more assignments"
+              disabled={carouselProgress >= 99.5}
+              onClick={() => scrollAssignments(1)}
+            >
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          className="experience-grid"
+          ref={carouselRef}
+          onScroll={updateCarouselPosition}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Selected sustainability assignments"
+          tabIndex={0}
+        >
           {experienceAssignments.map(
             ({
               number,
@@ -117,7 +202,9 @@ export default function ExperienceAssignments() {
         </div>
 
         <div className="experience-footer">
+          <span className="services-cta-orbit" aria-hidden="true" />
           <div className="experience-footer-copy">
+            <span>Expert support, shaped around your priorities</span>
             <h2>Have a Similar Challenge?</h2>
             <p>Let&apos;s discuss how we can support your organisation.</p>
           </div>

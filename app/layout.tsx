@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     email: false,
   },
   icons: {
-    icon: "/Aridzone-logo.png",
+    icon: "/Aridzone_favicon.png",
   },
 };
 
