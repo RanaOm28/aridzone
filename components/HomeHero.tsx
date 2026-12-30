@@ -10,29 +10,19 @@ import {
 } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-const videoPreferenceQuery =
-  "(min-width: 641px) and (prefers-reduced-motion: no-preference)";
-
-type NavigatorWithConnection = Navigator & {
-  connection?: EventTarget & { saveData?: boolean };
-};
+const videoPreferenceQuery = "(prefers-reduced-motion: no-preference)";
 
 function subscribeToVideoPreference(onChange: () => void) {
   const mediaQuery = window.matchMedia(videoPreferenceQuery);
-  const connection = (navigator as NavigatorWithConnection).connection;
   mediaQuery.addEventListener("change", onChange);
-  connection?.addEventListener("change", onChange);
 
   return () => {
     mediaQuery.removeEventListener("change", onChange);
-    connection?.removeEventListener("change", onChange);
   };
 }
 
 function getVideoPreference() {
-  const canPlayVideo = window.matchMedia(videoPreferenceQuery).matches;
-  const isDataSaver = (navigator as NavigatorWithConnection).connection?.saveData;
-  return canPlayVideo && !isDataSaver;
+  return window.matchMedia(videoPreferenceQuery).matches;
 }
 
 const heroPhrases = [
@@ -77,7 +67,7 @@ export default function HomeHero() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
         >
           <source src="/aridzone-hero.mp4" type="video/mp4" />
