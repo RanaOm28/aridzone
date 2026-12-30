@@ -27,7 +27,6 @@ function ServiceDetail({
           fill
           sizes="(max-width: 760px) 100vw, 65vw"
           className="service-visual-image"
-          priority={service.id === serviceFamilies[0].id}
         />
         <div className="service-visual-shade" />
         <div className="service-visual-content">

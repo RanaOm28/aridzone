@@ -3415,6 +3415,10 @@ summary:focus-visible {
   box-shadow: 0 18px 55px rgb(0 31 68 / 8%);
 }
 
+.contact-form .contact-kicker {
+  font-size: 11px;
+}
+
 .contact-form-heading {
   margin-bottom: 26px;
 }
@@ -3422,7 +3426,7 @@ summary:focus-visible {
 .contact-form-heading h2 {
   margin: 9px 0 8px;
   color: #10243b;
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(26px, calc(3vw + 2px), 36px);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.12;
@@ -3432,7 +3436,7 @@ summary:focus-visible {
   max-width: 540px;
   margin: 0;
   color: #64748b;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -3450,7 +3454,7 @@ summary:focus-visible {
   margin-bottom: 14px;
   padding: 0;
   color: #17283d;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -3527,14 +3531,14 @@ summary:focus-visible {
 
 .contact-intent-option strong {
   color: #19304a;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
 .contact-intent-option small {
   margin-top: 5px;
   color: #718096;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.55;
 }
 
@@ -3558,7 +3562,7 @@ summary:focus-visible {
   place-items: center;
   background: #edf4ff;
   color: var(--dark-blue);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 750;
 }
 
@@ -3576,14 +3580,14 @@ summary:focus-visible {
 
 .contact-field > span {
   color: #26384d;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 650;
 }
 
 .contact-field > span small {
   margin-left: 5px;
   color: #8a97a7;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 450;
 }
 
@@ -3599,7 +3603,7 @@ summary:focus-visible {
   background: #fff;
   color: #142a42;
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -3643,7 +3647,7 @@ summary:focus-visible {
   max-width: 320px;
   margin: 0;
   color: #718096;
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.6;
 }
 
@@ -3659,7 +3663,7 @@ summary:focus-visible {
   background: var(--blue);
   color: var(--white);
   font: inherit;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: background 160ms ease, transform 160ms ease;
@@ -3686,7 +3690,7 @@ summary:focus-visible {
   align-items: start;
   gap: 9px;
   color: #43546a;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
   cursor: pointer;
 }
@@ -3701,7 +3705,7 @@ summary:focus-visible {
 .review-privacy {
   margin: 14px 0 0;
   color: #718096;
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.65;
 }
 
@@ -3714,7 +3718,7 @@ summary:focus-visible {
 .review-scope-note {
   margin: 15px 0 0;
   color: #8995a3;
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.65;
 }
 

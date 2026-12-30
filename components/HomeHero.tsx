@@ -8,7 +8,32 @@ import {
   Leaf,
   ShieldCheck,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const videoPreferenceQuery =
+  "(min-width: 641px) and (prefers-reduced-motion: no-preference)";
+
+type NavigatorWithConnection = Navigator & {
+  connection?: EventTarget & { saveData?: boolean };
+};
+
+function subscribeToVideoPreference(onChange: () => void) {
+  const mediaQuery = window.matchMedia(videoPreferenceQuery);
+  const connection = (navigator as NavigatorWithConnection).connection;
+  mediaQuery.addEventListener("change", onChange);
+  connection?.addEventListener("change", onChange);
+
+  return () => {
+    mediaQuery.removeEventListener("change", onChange);
+    connection?.removeEventListener("change", onChange);
+  };
+}
+
+function getVideoPreference() {
+  const canPlayVideo = window.matchMedia(videoPreferenceQuery).matches;
+  const isDataSaver = (navigator as NavigatorWithConnection).connection?.saveData;
+  return canPlayVideo && !isDataSaver;
+}
 
 const heroPhrases = [
   "built on credible strategy, reporting and data.",
@@ -19,6 +44,11 @@ const heroPhrases = [
 export default function HomeHero() {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [phraseVisible, setPhraseVisible] = useState(true);
+  const videoEnabled = useSyncExternalStore(
+    subscribeToVideoPreference,
+    getVideoPreference,
+    () => false,
+  );
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -40,17 +70,19 @@ export default function HomeHero() {
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
-      <video
-        className="hero-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      >
-        <source src="/aridzone-hero.mp4" type="video/mp4" />
-      </video>
+      {videoEnabled && (
+        <video
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="/aridzone-hero.mp4" type="video/mp4" />
+        </video>
+      )}
       <div className="hero-shade" />
       <div className="hero-content page-width">
         <div className="hero-copy">
