@@ -1063,6 +1063,12 @@ summary:focus-visible {
   transition: transform 180ms ease;
 }
 
+.service-option-chevron {
+  display: none;
+  color: #647181;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
 .service-option:hover .service-option-icon,
 .service-option.is-active .service-option-icon {
   transform: scale(1.12);
@@ -4451,9 +4457,18 @@ summary:focus-visible {
   .service-option {
     min-height: 64px;
     padding: 11px 14px;
-    grid-template-columns: 24px minmax(0, 1fr) 22px 22px;
+    grid-template-columns: 24px minmax(0, 1fr) 22px 22px 18px;
     gap: 8px;
     border-right: 0;
+  }
+
+  .service-option-chevron {
+    display: block;
+  }
+
+  .service-option.is-active .service-option-chevron {
+    color: var(--green);
+    transform: rotate(180deg);
   }
 
   .service-option-title {

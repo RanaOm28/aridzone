@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { serviceFamilies, type ServiceFamily } from "./services-data";
 
@@ -135,8 +135,6 @@ export default function ServicesExplorer() {
                     type="button"
                     aria-pressed={activeId === id}
                     aria-expanded={activeId === id}
-                    onMouseEnter={() => setActiveId(id)}
-                    onFocus={() => setActiveId(id)}
                     onClick={() => {
                       setActiveId(id);
                       window.history.replaceState(null, "", `#service-${id}`);
@@ -153,6 +151,11 @@ export default function ServicesExplorer() {
                     <span className="service-option-count">
                       {String(capabilities.length).padStart(2, "0")}
                     </span>
+                    <ChevronDown
+                      className="service-option-chevron"
+                      size={16}
+                      aria-hidden="true"
+                    />
                   </button>
                   {activeId === id && (
                     <ServiceDetail
