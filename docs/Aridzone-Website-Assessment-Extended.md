@@ -161,7 +161,7 @@ The animated headline can add energy, but the complete value proposition should 
 
 ### Performance and motion behavior
 
-The background video is decorative rather than essential to understanding the page. It is allowed to load on mobile and desktop and preloads for autoplay, but is not loaded when reduced motion is requested. This keeps the visual experience available on phones while honoring visitors’ motion preferences.
+The background video is decorative rather than essential to understanding the page. It is allowed to load on mobile and desktop, but is not loaded when reduced motion is requested or when the browser reports a data-saving preference. That keeps the visual experience available on phones while limiting avoidable media use for visitors who may have constrained bandwidth or motion preferences.
 
 ### Future improvements
 
@@ -409,7 +409,7 @@ Operational credibility depends on maintaining the content after launch. Review 
 
 ### Current performance measures
 
-The site uses Next Image for imagery and configures supported remote image paths in Next.js. The large decorative hero video is available on small and large screens and preloads for autoplay; it is omitted when reduced motion is preferred. The unused Geist Mono font setup was removed, and the below-the-fold service image no longer receives priority loading. The production build and TypeScript checks completed successfully after those updates.
+The site uses Next Image for imagery and configures supported remote image paths in Next.js. The large decorative hero video is available on small and large screens, and is omitted for data-saver connections or when reduced motion is preferred. The unused Geist Mono font setup was removed, and the below-the-fold service image no longer receives priority loading. The production build and TypeScript checks completed successfully after those updates.
 
 These are implementation improvements, not a substitute for measured production performance. Image transfer size, Core Web Vitals and bundle behavior should be measured on the deployed site and on representative mobile devices before making broader claims.
 
